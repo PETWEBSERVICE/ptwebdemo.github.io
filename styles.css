@@ -1,0 +1,7 @@
+/* FIX LOGO SIZE */
+.logo-img {
+    height: 39px;        /* change to any size you want */
+    width: auto;
+    object-fit: contain;
+    display: block;
+}

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffords Coffee House | Turriff's Premier Coffee Shop</title>
+    <meta name="description" content="Traffords Coffee House in Turriff - Serving premium artisan coffee, freshly baked goods, and delicious food. Visit us at 18 High Street, Turriff, AB53 4DS. Open Mon-Sat 9am-4pm.">
+    <meta name="keywords" content="coffee shop Turriff, cafe Turriff, coffee house Aberdeenshire, breakfast Turriff, scones Turriff, artisan coffee">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: hsl(30, 100%, 50%);
+            --primary-foreground: hsl(30, 60%, 98%);
+            --background: hsl(35, 40%, 96%);
+            --foreground: hsl(0, 0%, 0%);
+            --card: hsl(0, 0%, 100%);
+            --card-foreground: hsl(0, 0%, 0%);
+            --secondary: hsl(30, 60%, 90%);
+            --accent: hsl(0, 0%, 100%);
+            --muted: hsl(30, 40%, 85%);
+            --muted-foreground: hsl(0, 0%, 0%);
+            --border: hsl(30, 30%, 88%);
+            --coffee-dark: hsl(30, 100%, 50%);
+            --gold: hsl(30, 100%, 50%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.25rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .mobile-menu a:hover, .mobile-menu a.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%23463019" width="1920" height="1080"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(255, 130, 0, 0.9), rgba(255, 189, 120, 0.7), rgba(255, 219, 180, 0.4));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 1rem;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-foreground);
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.75;
+        }
+
+        .open-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .open-status.open {
+            background-color: rgb(220, 252, 231);
+            color: rgb(22, 101, 52);
+            border: 2px solid rgb(134, 239, 172);
+        }
+
+        .open-status.closed {
+            background-color: rgb(254, 226, 226);
+            color: rgb(153, 27, 27);
+            border: 2px solid rgb(252, 165, 165);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--foreground);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold);
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-foreground);
+            border: 2px solid var(--primary-foreground);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-foreground);
+            color: var(--primary);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-divider {
+            width: 6rem;
+            height: 0.25rem;
+            background-color: var(--accent);
+            margin: 0 auto 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            max-width: 48rem;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--card);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-0.5rem);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            background-color: hsl(30, 100%, 50%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .feature-description {
+            color: var(--muted-foreground);
+            text-align: center;
+            line-height: 1.75;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .two-column img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .content-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .content-text {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            line-height: 1.75;
+        }
+
+        /* Location Cards */
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .location-card {
+            background-color: var(--card);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .location-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .location-icon-wrapper {
+            width: 3rem;
+            height: 3rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .location-card-content h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .location-card-content p {
+            color: var(--muted-foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-row span:first-child {
+            color: var(--muted-foreground);
+        }
+
+        .hours-row span:last-child {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 3rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            line-height: 1.75;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .content-title {
+                font-size: 2rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <!-- Logo -->
+        <a href="home.html" class="logo">
+            <div class="logo-text">
+                <span class="logo-title">Traffords</span>
+                <span class="logo-subtitle">COFFEE HOUSE</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="nav-links">
+            <a href="home.html" class="nav-link active">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="home.html" class="active">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Traffords Coffee House</h1>
+            <p class="hero-subtitle">Experience the finest artisan coffee and freshly baked goods in the heart of Turriff</p>
+            
+            <div style="margin-bottom: 2rem;">
+                <div class="open-status" id="openStatus">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div>
+                        <div id="statusText">OPEN NOW</div>
+                        <div style="font-size: 0.75rem; opacity: 0.8;" id="nextChange">Closes at 4:00 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn btn-primary">
+                    View Our Menu
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>
+                <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section style="background-color: var(--background);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Welcome to Our Coffee House</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">At Traffords, we believe in serving more than just coffee. We serve moments of comfort, conversations, and community. Every cup is crafted with passion, every pastry baked with care.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Premium Coffee</h3>
+                    <p class="feature-description">Expertly crafted espresso drinks using the finest beans, including decaf options for all preferences.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Fresh Baked Daily</h3>
+                    <p class="feature-description">Delicious scones, cookies, and baked treats made fresh every morning with quality ingredients.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Local & Cozy</h3>
+                    <p class="feature-description">A warm, welcoming atmosphere in the heart of Turriff where everyone is treated like family.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section style="background-color: var(--secondary);">
+        <div class="container">
+            <div class="two-column">
+                <div>
+                    <img src="trafford.jpg" alt="Artisan coffee drinks">
+                </div>
+                <div class="content-section">
+                    <h2 class="content-title">Crafted with Care</h2>
+                    <div class="section-divider" style="margin: 0;"></div>
+                    <p class="content-text">Each beverage is prepared by our skilled baristas who take pride in creating the perfect cup every time. From rich espressos to creamy cappuccinos, we have something for every coffee lover.</p>
+                    <p class="content-text">Whether you're starting your day, taking a break, or meeting friends, Traffords Coffee House is your destination for quality and comfort.</p>
+                    <a href="menu.html" class="btn btn-primary" style="width: fit-content;">
+                        Explore Full Menu
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section style="background-color: var(--background);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Visit Us Today</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="location-grid">
+                <div class="location-card">
+                    <div class="location-card-header">
+                        <div class="location-icon-wrapper">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div class="location-card-content">
+                            <h3>Location</h3>
+                            <p>18 High Street</p>
+                            <p>Turriff, AB53 4DS</p>
+                            <a href="https://maps.google.com/?q=18+High+Street,+Turriff,+AB53+4DS" target="_blank" style="color: var(--accent); font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                                Get Directions
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-card-header">
+                        <div class="location-icon-wrapper">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="location-card-content" style="flex: 1;">
+                            <h3>Opening Hours</h3>
+                            <div class="hours-row">
+                                <span>Monday - Saturday</span>
+                                <span>9:00 - 16:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Sunday</span>
+                                <span style="color: hsl(0, 84.2%, 60.2%);">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Traffords</h3>
+                    <p>Your local coffee house in the heart of Turriff, serving quality coffee and delicious food since establishment.</p>
+                    <a href="https://www.tripadvisor.com/Restaurant_Review-g1060381-d4469421-Reviews-Traffords_coffee_house-Turriff_Aberdeenshire_Scotland.html" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; color: var(--accent);">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        View us on TripAdvisor
+                    </a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Opening Hours</h4>
+                    <ul style="list-style: none;">
+                        <li style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Monday - Saturday</span>
+                            <span style="font-weight: 500;">9:00 - 16:00</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between;">
+                            <span>Sunday</span>
+                            <span style="font-weight: 500;">Closed</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>18 High Street, Turriff, AB53 4DS</li>
+                        <li><a href="tel:018888563500">01888 563500</a></li>
+                        <li><a href="mailto:traffordsturriff@aol.co.uk">traffordsturriff@aol.co.uk</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Traffords Coffee House Turriff. All rights reserved.</p>
+                <p>PETWEB SERVICES petwebservice.github.io</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Open/Closed status
+        function updateOpenStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hours * 60 + minutes;
+
+            const statusElement = document.getElementById('openStatus');
+            const statusText = document.getElementById('statusText');
+            const nextChange = document.getElementById('nextChange');
+
+            const openTime = 9 * 60;
+            const closeTime = 16 * 60;
+
+            if (day === 0) {
+                statusElement.className = 'open-status closed';
+                statusText.textContent = 'CLOSED';
+                nextChange.textContent = 'Opens Monday at 9:00 AM';
+            } else {
+                if (currentTime >= openTime && currentTime < closeTime) {
+                    statusElement.className = 'open-status open';
+                    statusText.textContent = 'OPEN NOW';
+                    nextChange.textContent = 'Closes at 4:00 PM';
+                } else {
+                    statusElement.className = 'open-status closed';
+                    statusText.textContent = 'CLOSED';
+                    if (currentTime < openTime) {
+                        nextChange.textContent = 'Opens today at 9:00 AM';
+                    } else {
+                        nextChange.textContent = day === 6 ? 'Opens Monday at 9:00 AM' : 'Opens tomorrow at 9:00 AM';
+                    }
+                }
+            }
+        }
+
+        updateOpenStatus();
+        setInterval(updateOpenStatus, 60000);
+    </script>
+</body>
+</html>

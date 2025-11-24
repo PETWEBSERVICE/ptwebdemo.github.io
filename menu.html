@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Traffords Coffee House</title>
+    <meta name="description" content="Explore our menu of premium coffees, freshly baked goods, hearty breakfasts, and delicious treats at Traffords Coffee House, Turriff.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: hsl(30, 100%, 50%);
+            --primary-foreground: hsl(30, 60%, 98%);
+            --background: hsl(35, 40%, 96%);
+            --foreground: hsl(30, 100%, 50%);
+            --card: hsl(0, 0%, 100%);
+            --secondary: hsl(30, 60%, 90%);
+            --accent: hsl(0, 0%, 100%);
+            --muted-foreground: hsl(30, 100%, 50%);
+            --border: hsl(30, 100%, 50%);
+            --destructive: hsl(0, 84.2%, 60.2%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.25rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+        }
+
+        .mobile-menu a:hover, .mobile-menu a.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(to bottom right, var(--primary), hsl(30, 100%, 50%), hsl(30, 100%, 72%));
+            color: var(--primary-foreground);
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 48rem;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            padding: 4rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 6rem;
+            height: 0.25rem;
+            background-color: var(--accent);
+            margin: 0 auto 1rem;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background-color: var(--card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-0.25rem);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .special-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--accent);
+            color: var(--foreground);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-bottom-left-radius: 0.5rem;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .item-price {
+            font-weight: bold;
+            font-size: 1.125rem;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .item-description {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .allergens-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .allergens-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .allergens-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted-foreground);
+        }
+
+        .allergens-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.375rem;
+        }
+
+        .allergen-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: rgb(153, 27, 27);
+            background-color: rgba(220, 38, 38, 0.05);
+        }
+
+        .highlighted-section {
+            background-color: var(--secondary);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+        }
+
+        .kids-section {
+            background-color: rgba(200, 160, 70, 0.1);
+            border: 2px solid rgba(200, 160, 70, 0.2);
+        }
+
+        .allergen-notice {
+            background-color: hsl(30, 40%, 85%);
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .allergen-notice h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .allergen-notice p {
+            color: var(--muted-foreground);
+            line-height: 1.75;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 3rem 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 1280px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            line-height: 1.75;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .open-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .open-status.open {
+            background-color: rgb(220, 252, 231);
+            color: rgb(22, 101, 52);
+            border: 2px solid rgb(134, 239, 172);
+        }
+
+        .open-status.closed {
+            background-color: rgb(254, 226, 226);
+            color: rgb(153, 27, 27);
+            border: 2px solid rgb(252, 165, 165);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <div style="display: flex; flex-direction: column;">
+                    <span class="logo-title">Traffords</span>
+                    <span class="logo-subtitle">COFFEE HOUSE</span>
+                </div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="menu.html" class="nav-link active">Menu</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="home.html">Home</a>
+            <a href="menu.html" class="active">Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="page-header">
+        <h1>Our Menu</h1>
+        <p>Discover our selection of premium coffees, freshly baked goods, and delicious food made with care</p>
+        <div class="open-status" id="openStatus">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+                <div id="statusText">OPEN NOW</div>
+                <div style="font-size: 0.75rem; opacity: 0.8;" id="nextChange">Closes at 4:00 PM</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coffees Section -->
+    <div class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Coffees</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">All coffees available with decaf option</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Espresso</h3>
+                        <span class="item-price">£2.40</span>
+                    </div>
+                    <p class="item-description">Rich, concentrated shot of pure coffee perfection</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Milk (if added)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Americano</h3>
+                        <span class="item-price">£2.60 R / £3.00 L</span>
+                    </div>
+                    <p class="item-description">Classic espresso with hot water, smooth and bold</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Milk (if added)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Macchiato</h3>
+                        <span class="item-price">£2.60</span>
+                    </div>
+                    <p class="item-description">Espresso marked with a dollop of foamed milk</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Milk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Cappuccino</h3>
+                        <span class="item-price">£2.80 R / £3.60 L</span>
+                    </div>
+                    <p class="item-description">Perfect balance of espresso, steamed milk, and foam</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Milk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cold Drinks -->
+    <div class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Cold Drinks</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">Refreshing beverages to quench your thirst</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Cans</h3>
+                        <span class="item-price">£2.00</span>
+                    </div>
+                    <p class="item-description">Selection of soft drinks</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Water</h3>
+                        <span class="item-price">£2.00</span>
+                    </div>
+                    <p class="item-description">Refreshing bottled water</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cakes and Bakes -->
+    <div class="menu-section" style="background-color: var(--secondary);">
+        <div class="container highlighted-section">
+            <div class="section-header">
+                <h2 class="section-title">Cakes & Bakes</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">Freshly baked daily with love and quality ingredients</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Cheese Scone</h3>
+                        <span class="item-price">£2.60</span>
+                    </div>
+                    <p class="item-description">Freshly baked savory scone with mature cheddar</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Milk</span>
+                            <span class="allergen-badge">Eggs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Fruit Scone</h3>
+                        <span class="item-price">£2.60</span>
+                    </div>
+                    <p class="item-description">Traditional scone with juicy sultanas and raisins</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Milk</span>
+                            <span class="allergen-badge">Eggs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <span class="special-badge">SPECIAL</span>
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Daily Special Scone</h3>
+                        <span class="item-price">£2.60</span>
+                    </div>
+                    <p class="item-description">Ask our team about today's unique flavor</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Milk</span>
+                            <span class="allergen-badge">Eggs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Jam</h3>
+                        <span class="item-price">£0.50</span>
+                    </div>
+                    <p class="item-description">Perfect accompaniment for your scone</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Food -->
+    <div class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Food</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">Hearty meals and light bites prepared fresh</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Full Scottish Breakfast</h3>
+                        <span class="item-price">£8.20</span>
+                    </div>
+                    <p class="item-description">Hearty breakfast with eggs, bacon, sausage, beans, mushrooms, tomato, and toast</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Eggs</span>
+                            <span class="allergen-badge">Milk</span>
+                            <span class="allergen-badge">Sulphites</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Breakfast Roll</h3>
+                        <span class="item-price">£4.00</span>
+                    </div>
+                    <p class="item-description">Your choice of fillings in a fresh morning roll</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Eggs</span>
+                            <span class="allergen-badge">Milk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Toast</h3>
+                        <span class="item-price">£0.90</span>
+                    </div>
+                    <p class="item-description">Crispy golden toast, perfect with butter and jam</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Milk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Cookies</h3>
+                        <span class="item-price">£2.60</span>
+                    </div>
+                    <p class="item-description">Freshly baked cookies, flavors vary daily</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Gluten</span>
+                            <span class="allergen-badge">Milk</span>
+                            <span class="allergen-badge">Eggs</span>
+                            <span class="allergen-badge">Nuts (may contain)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Ham Salad</h3>
+                        <span class="item-price">£3.80</span>
+                    </div>
+                    <p class="item-description">Fresh mixed salad with quality ham</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Sulphites</span>
+                            <span class="allergen-badge">Mustard</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kids Menu -->
+    <div class="menu-section">
+        <div class="container highlighted-section kids-section">
+            <div class="section-header">
+                <h2 class="section-title">Kids Menu</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">Special drinks for our younger guests</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Fruit Shoot</h3>
+                        <span class="item-price">£1.30</span>
+                    </div>
+                    <p class="item-description">Kid-friendly fruit drink</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <h3 class="item-name">Milk</h3>
+                        <span class="item-price">£1.30</span>
+                    </div>
+                    <p class="item-description">Fresh cold milk</p>
+                    <div class="allergens-section">
+                        <div class="allergens-header">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="allergens-label">ALLERGEN INFORMATION:</p>
+                        </div>
+                        <div class="allergens-tags">
+                            <span class="allergen-badge">Milk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Allergen Notice -->
+    <div class="allergen-notice">
+        <div class="container">
+            <h3>Allergen Information</h3>
+            <p>We take allergen information seriously. All allergens are listed on each menu item. If you have specific dietary requirements or allergies, please speak to a member of our team who will be happy to help. Our kitchen handles various allergens, and while we take every precaution, we cannot guarantee that any product is completely free from traces of allergens.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Traffords</h3>
+                <p>Your local coffee house in the heart of Turriff, serving quality coffee and delicious food.</p>
+                <a href="https://www.tripadvisor.com/Restaurant_Review-g1060381-d4469421-Reviews-Traffords_coffee_house-Turriff_Aberdeenshire_Scotland.html" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; color: var(--accent);">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    View on TripAdvisor
+                </a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Opening Hours</h4>
+                <ul>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Monday - Saturday</span>
+                        <span style="font-weight: 500;">9:00 - 16:00</span>
+                    </li>
+                    <li style="display: flex; justify-content: space-between;">
+                        <span>Sunday</span>
+                        <span style="font-weight: 500;">Closed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>18 High Street, Turriff, AB53 4DS</li>
+                    <li><a href="tel:018888563500">01888 563500</a></li>
+                    <li><a href="mailto:traffordsturriff@aol.co.uk">traffordsturriff@aol.co.uk</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Traffords Coffee House. All rights reserved.</p>
+            <p>Demo Website by PETWEB SERVICES petwebservices.github.io</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        function updateOpenStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hours * 60 + minutes;
+
+            const statusElement = document.getElementById('openStatus');
+            const statusText = document.getElementById('statusText');
+            const nextChange = document.getElementById('nextChange');
+
+            const openTime = 9 * 60;
+            const closeTime = 16 * 60;
+
+            if (day === 0) {
+                statusElement.className = 'open-status closed';
+                statusText.textContent = 'CLOSED';
+                nextChange.textContent = 'Opens Monday at 9:00 AM';
+            } else {
+                if (currentTime >= openTime && currentTime < closeTime) {
+                    statusElement.className = 'open-status open';
+                    statusText.textContent = 'OPEN NOW';
+                    nextChange.textContent = 'Closes at 4:00 PM';
+                } else {
+                    statusElement.className = 'open-status closed';
+                    statusText.textContent = 'CLOSED';
+                    nextChange.textContent = currentTime < openTime ? 'Opens today at 9:00 AM' : (day === 6 ? 'Opens Monday at 9:00 AM' : 'Opens tomorrow at 9:00 AM');
+                }
+            }
+        }
+
+        updateOpenStatus();
+        setInterval(updateOpenStatus, 60000);
+    </script>
+</body>
+</html>
